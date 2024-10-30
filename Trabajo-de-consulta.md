@@ -28,14 +28,18 @@ println(sumar(3, 5))
 Aquí def sumar(a: Int, b: Int): Int = a + b es la función con nombre
 La función sumar ahora puede ser llamada en cualquier lugar del código como sumar(3, 5), y devolverá 8
 
-Entonces como comparación entre las funciones sin nombre y las funciones con nombre sería que:
+Entonces, como comparación entre las funciones sin nombre y las funciones con nombre, sería que:
 
-La función con nombre usa def, mientras que la función sin nombre utiliza val.
-En la función sin nombre, no necesitamos especificar el tipo de retorno, ya que Scala lo infiere automáticamente.
-La función sin nombre es más corta y se usa en el contexto de valores temporales.
-Usar funciones sin nombre cuando se necesita una función de manera temporal, especialmente dentro de métodos de orden superior (map, filter, reduce, etc.).
-Usar funciones sin nombre para operaciones sencillas de una sola línea, donde el propósito de la función es claro.
-Usar funciones sin nombre cuando se quiere escribir código más conciso y funcional.
-Usar funciones con nombre cuando la función realiza una operación compleja y necesita ser reutilizada en varios lugares del código.
-Usar funciones con nombre cuando se desea mejorar la claridad del código asignándole un nombre significativo a la función.
-Usar funciones con nombre si la función contiene lógica extensa que puede beneficiarse de una descripción mediante el nombre de la función.
+- Las funciones con nombre se definen usando def, facilitando su identificación y reutilización en distintos puntos del código, mientras que las funciones sin nombre se asignan a una variable con val y se utilizan para operaciones puntuales y temporales.
+En las funciones sin nombre, el tipo de retorno generalmente no se especifica, ya que Scala lo infiere automáticamente, optimizando la sintaxis para tareas rápidas; en cambio, en funciones con nombre, aunque también puede inferirse, suele ser buena práctica declararlo para aportar claridad en códigos complejos.
+- Las funciones sin nombre destacan por su brevedad, lo que las hace ideales para expresiones de una sola línea dentro de métodos de orden superior como map, filter o reduce, mientras que las funciones con nombre permiten expresar operaciones más complejas y detalladas con un nombre significativo.
+Para operaciones simples y directas, las funciones sin nombre permiten escribir código más conciso y orientado a lo funcional, reduciendo el ruido visual en el código, mientras que las funciones con nombre son preferibles cuando la lógica requiere un contexto que el nombre ayuda a capturar, mejorando así la legibilidad.
+- Las funciones con nombre se destacan cuando se necesita una operación compleja que pueda reutilizarse en distintos módulos o funciones, asegurando consistencia y fácil mantenimiento del código, mientras que las funciones sin nombre son la elección para funciones rápidas y temporales, diseñadas para usarse solo en un contexto específico.
+
+**TRANSFORMAR LA FUNCION CON NOMBRE A SIN NOMBRE**
+
+def f(n: Int) = (1 to n).product
+
+a sin nombre
+
+val calcularProducto = (n: Int) => (1 to n).product
